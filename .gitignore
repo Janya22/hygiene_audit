@@ -1,0 +1,12 @@
+# Django Database
+db.sqlite3
+
+# Excel Files (Blocks all Excel sheets)
+*.xlsx
+*.xls
+
+# Python and Environment folders
+.venv/
+__pycache__/
+*.pyc
+.env
