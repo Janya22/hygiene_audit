@@ -1,0 +1,74 @@
+<h1>
+    {{ audit.get_location_display }}
+</h1>
+
+<p>
+    {{ audit.audit_date }}
+</p>
+
+<hr>
+
+<form method="post">
+
+{% csrf_token %}
+
+{% for response in responses %}
+
+    <h4>
+        {{ response.checklist_item.category }}
+    </h4>
+
+    {% if response.checklist_item.subcategory %}
+        <b>
+            {{ response.checklist_item.subcategory }}
+        </b>
+    {% endif %}
+
+    <p>
+        {{ response.checklist_item.description }}
+    </p>
+
+    <p>
+        Severity:
+        {{ response.checklist_item.severity }}
+    </p>
+
+    <label>
+        <input
+            type="radio"
+            name="response_{{ response.id }}"
+            value="COMPLIANT"
+            {% if response.response == "COMPLIANT" %}checked{% endif %}
+        >
+        Compliant
+    </label>
+
+    <label>
+        <input
+            type="radio"
+            name="response_{{ response.id }}"
+            value="NON_COMPLIANT"
+            {% if response.response == "NON_COMPLIANT" %}checked{% endif %}
+        >
+        Non-Compliant
+    </label>
+
+    <label>
+        <input
+            type="radio"
+            name="response_{{ response.id }}"
+            value="NA"
+            {% if response.response == "NA" %}checked{% endif %}
+        >
+        N/A
+    </label>
+
+    <hr>
+
+{% endfor %}
+
+<button type="submit">
+    Save Audit
+</button>
+
+</form>

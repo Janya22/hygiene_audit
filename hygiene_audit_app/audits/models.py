@@ -69,13 +69,21 @@ class AuditResponse(models.Model):
 
     response = models.CharField(
         max_length=20,
-        choices=ResponseStatus.choices
+        choices=ResponseStatus.choices,
+         blank=True
     )
 
     remarks = models.TextField(
-    blank=True,
-    default=""
+        blank=True,
+        default=""
     )
+
+    # To make sure that each checklist item can only have one response per audit, we can add a unique constraint on the combination of audit and checklist_item fields in the AuditResponse model.
+    class Meta:
+        unique_together = (
+            "audit",
+            "checklist_item"
+        )
 
     def __str__(self):
         return (
@@ -98,6 +106,7 @@ class Photo(models.Model):
     uploaded_at = models.DateTimeField(
         auto_now_add=True
     )
+
 
 
 

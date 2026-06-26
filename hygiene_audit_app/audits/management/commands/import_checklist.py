@@ -22,38 +22,47 @@ class Command(BaseCommand):
         ws = wb.active
 
         current_category = None
+        current_subcategory = ""
+
         count = 0
 
         for row in ws.iter_rows(values_only=True):
+
+            if not any(row):
+                continue
 
             s_no = row[0]
             description = row[1]
             criteria = row[2]
 
-            # Skip completely empty rows
-            if not any(row):
+            # CATEGORY
+            # Example:
+            # ('RECEIVING', None, None)
+            if (
+                isinstance(s_no, str)
+                and description is None
+                and criteria is None
+            ):
+                current_category = s_no.strip()
+                current_subcategory = ""
                 continue
 
-            # CATEGORY ROW
-            #
+            # SUBCATEGORY
             # Example:
-            # None | RECEIVING | None
-            #
+            # (None, 'Dry Store', None)
             if (
                 s_no is None
                 and description
                 and criteria is None
             ):
-                current_category = str(description).strip()
+                current_subcategory = str(description).strip()
                 continue
 
-            # CHECKLIST ITEM ROW
-            #
+            # CHECKLIST ITEM
             # Example:
-            # 1 | No signs of re-freezing | Major
-            #
+            # (11, 'Dry store area...', 'Minor')
             if (
-                s_no is not None
+                isinstance(s_no, int)
                 and description
                 and criteria
             ):
@@ -66,7 +75,7 @@ class Command(BaseCommand):
 
                 ChecklistItem.objects.create(
                     category=current_category,
-                    subcategory="",
+                    subcategory=current_subcategory,
                     description=str(description).strip(),
                     severity=severity,
                 )

@@ -1,0 +1,52 @@
+<h1>Create Audit</h1>
+
+<form method="post">
+
+    {% csrf_token %}
+
+    <label>Date</label>
+    <input type="date" name="audit_date">
+
+    <br><br>
+
+    <label>Location</label>
+
+    <select name="location">
+
+        <option value="MAIN_KITCHEN">
+            Main Kitchen
+        </option>
+
+        <option value="LOADING_BAY">
+            Loading Bay
+        </option>
+
+        <option value="OUI_BAR">
+            Oui Bar
+        </option>
+
+        <option value="KRUSH_KITCHEN">
+            Krush Kitchen
+        </option>
+
+        <option value="JONES_KITCHEN">
+            Jones Kitchen
+        </option>
+
+        <option value="JONES_BAR">
+            Jones Bar
+        </option>
+
+        <option value="RED_ROOF">
+            Red Roof
+        </option>
+
+    </select>
+
+    <br><br>
+
+    <button type="submit">
+        Start Audit
+    </button>
+
+</form>
