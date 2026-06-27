@@ -1,0 +1,626 @@
+/* =========================
+   PAGE BASE
+========================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f6f7fb;
+    margin: 0;
+    padding: 18px;
+    color: #222;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* =========================
+   AUDIT HEADER
+========================= */
+
+.audit-header {
+    margin-bottom: 25px;
+}
+
+.audit-header h2 {
+    margin: 0;
+    font-size: 30px;
+}
+
+.audit-header p {
+    margin-top: 6px;
+    color: #666;
+    font-size: 17px;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #ddd;
+    margin: 20px 0;
+}
+
+/* =========================
+   FORM
+========================= */
+
+form {
+    max-width: 950px;
+    margin: auto;
+}
+
+.top-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: flex-start;
+    margin-bottom: 20px;
+}
+
+.search-form {
+    flex: 1 1 320px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.search-form input[type="text"] {
+    flex: 1;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid #ccd4e0;
+    background: white;
+}
+
+.search-form button {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 10px;
+    background: #1f4b99;
+    color: white;
+    cursor: pointer;
+}
+
+.filter-box {
+    flex: 0 0 320px;
+}
+
+.filter-panel {
+    width: 100%;
+}
+
+.filter-details {
+    border: 1px solid #d6dde7;
+    border-radius: 12px;
+    background: white;
+    padding: 10px;
+}
+
+.filter-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: #f5f8ff;
+    list-style: none;
+}
+
+.filter-summary::marker {
+    display: none;
+}
+
+.filter-summary-count {
+    color: #1f4b99;
+    font-weight: 600;
+}
+
+.filter-details[open] .filter-summary {
+    background: #e8efff;
+}
+
+.filter-items {
+    display: grid;
+    gap: 10px;
+    padding: 12px 0;
+}
+
+.filter-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #fbfcff;
+    border: 1px solid #e6ebf3;
+    cursor: pointer;
+}
+
+.filter-item input {
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+}
+
+.apply-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 10px;
+    background: #1f4b99;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.apply-btn:hover {
+    background: #163670;
+}
+
+/* =========================
+   CHECKLIST CARD
+========================= */
+
+.checklist-card {
+    background: white;
+    padding: 20px;
+    margin-bottom: 22px;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(0,0,0,.08);
+}
+
+/* =========================
+   CATEGORY
+========================= */
+
+.category-title {
+    background: #1f4b99;
+    color: white;
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* =========================
+   SUBCATEGORY
+========================= */
+
+.subcategory-title {
+    font-size: 18px;
+    font-weight: bold;
+    color: #444;
+    margin-bottom: 10px;
+}
+
+/* =========================
+   DESCRIPTION
+========================= */
+
+.description {
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+/* =========================
+   SEVERITY
+========================= */
+
+.severity {
+    color: #666;
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+/* =========================
+   RESPONSE BUTTONS
+========================= */
+
+.responses {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.responses label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    background: #eef2f7;
+
+    padding: 12px 16px;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    font-size: 16px;
+
+    transition: .2s;
+}
+
+.responses label:hover {
+    background: #dfe8f7;
+}
+
+.responses input[type="radio"] {
+    transform: scale(1.5);
+    cursor: pointer;
+}
+
+/* =========================
+   PHOTO SECTION
+========================= */
+
+.photo-section {
+    margin-top: 15px;
+}
+
+/* Hide ugly browser file input */
+
+.photo-section input[type=file] {
+    width: 100%;
+    font-size: 16px;
+}
+
+/* =========================
+   PHOTO GRID
+========================= */
+
+.photo-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+/* =========================
+   PHOTO CARD
+========================= */
+
+.photo-wrapper {
+    position: relative;
+    width: 110px;
+    height: 110px;
+}
+
+.thumbnail {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+    border-radius: 10px;
+
+    border: 2px solid #ddd;
+
+    cursor: pointer;
+
+    transition: .2s;
+}
+
+.thumbnail:hover {
+    transform: scale(1.05);
+}
+
+/* =========================
+   DELETE BUTTON
+========================= */
+
+.delete-btn {
+    position: absolute;
+
+    top: -8px;
+
+    right: -8px;
+
+    width: 28px;
+
+    height: 28px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: crimson;
+
+    color: white;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    font-size: 15px;
+}
+
+/* =========================
+   SAVE BUTTON
+========================= */
+
+.save-btn {
+
+    width: 100%;
+
+    margin-top: 30px;
+
+    padding: 16px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background: #1f4b99;
+
+    color: white;
+
+    font-size: 18px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.save-btn:hover {
+
+    background: #17397b;
+}
+
+/* =========================
+   IMAGE PREVIEW MODAL
+========================= */
+
+.modal {
+
+    display: none;
+
+    position: fixed;
+
+    left: 0;
+
+    top: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    background: rgba(0,0,0,.85);
+
+    justify-content: center;
+
+    align-items: center;
+
+    z-index: 9999;
+}
+
+.modal img {
+
+    max-width: 95%;
+
+    max-height: 90%;
+
+    border-radius: 10px;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width:768px){
+
+    body{
+
+        padding:12px;
+    }
+
+    .audit-header h2{
+
+        font-size:26px;
+    }
+
+    .description{
+
+        font-size:17px;
+    }
+
+    .category-title{
+
+        font-size:18px;
+    }
+
+    .responses{
+
+        flex-direction:row;
+
+        justify-content:space-between;
+
+        gap:8px;
+    }
+
+    .responses label{
+
+        flex:1;
+
+        justify-content:center;
+
+        padding:12px 6px;
+
+        font-size:15px;
+    }
+
+    .responses input[type="radio"]{
+
+        transform:scale(1.4);
+    }
+
+    .photo-wrapper{
+
+        width:90px;
+
+        height:90px;
+    }
+
+    .save-btn{
+
+        font-size:17px;
+    }
+
+}
+
+
+/* ===========================
+   MOBILE LAYOUT
+=========================== */
+/* ---------- MOBILE ---------- */
+
+@media (max-width:768px){
+
+    body{
+        padding:12px;
+    }
+
+    h2{
+        font-size:24px;
+        margin-bottom:4px;
+    }
+
+    p{
+        font-size:16px;
+    }
+
+    .checklist-card{
+        padding:14px;
+        border-radius:12px;
+        margin-bottom:16px;
+    }
+
+    .category-title{
+        font-size:20px;
+        padding:10px 14px;
+        border-radius:8px;
+        margin-bottom:12px;
+    }
+
+    .subcategory-title{
+        font-size:16px;
+    }
+
+    .description{
+        font-size:18px;
+        line-height:1.4;
+    }
+
+    .severity{
+        font-size:14px;
+        margin-top:8px;
+    }
+
+    .responses{
+        display:grid;
+        grid-template-columns:1fr 1fr;
+        gap:10px;
+        margin-top:12px;
+    }
+
+    .responses label:first-child{
+        grid-column:1 / -1;
+    }
+
+    .responses label{
+        padding:12px;
+        font-size:16px;
+        text-align:center;
+    }
+
+    .responses input{
+        transform:scale(1.2);
+    }
+
+    .photo-wrapper{
+        width:90px;
+        height:90px;
+    }
+
+    .delete-btn{
+        width:24px;
+        height:24px;
+        font-size:16px;
+    }
+
+    .save-btn{
+        font-size:18px;
+        padding:14px;
+    }
+
+}
+
+/* ===========================
+   STICKY SEARCH BAR
+=========================== */
+/* STICKY TOP BAR */
+.sticky-search {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: white;
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+}
+
+/* SEARCH ROW = FULL WIDTH */
+.search-row {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+}
+
+.search-row input {
+    flex: 1;
+    padding: 10px;
+    font-size: 16px;
+}
+
+.search-row button {
+    padding: 10px 16px;
+    background: #1f4b99;
+    color: white;
+    border: none;
+    border-radius: 6px;
+}
+
+/* FILTER ROW BELOW */
+.filter-row {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+/* CATEGORY CHIPS */
+.category-option {
+    background: #f1f3f6;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+/* APPLY BUTTON */
+.filter-btn {
+    padding: 8px 14px;
+    background: #364f9a;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    margin-left: auto;
+}
