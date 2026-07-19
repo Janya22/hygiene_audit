@@ -38,4 +38,11 @@ urlpatterns = [
         name="delete_photo"
     ),
 
+    # Export audit to Excel
+    path(
+        "audit/<int:audit_id>/export/",
+        views.generate_excel,
+        name="generate_excel"
+    ),
+
 ]

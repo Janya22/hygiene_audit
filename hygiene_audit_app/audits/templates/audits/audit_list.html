@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Audit List</title>
+</head>
+<body>
+    <h1>Audit List</h1>
+
+    {% if audits %}
+    <ul>
+        {% for audit in audits %}
+        <li>
+            {{ audit.id }} — {{ audit }}
+            <!-- Export button -->
+            <a href="{% url 'generate_excel' audit.id %}">Export Excel</a>
+            <!-- Link to audit form -->
+            <a href="{% url 'audit_form' audit.id %}">Open</a>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p>No audits found.</p>
+    {% endif %}
+
+</body>
+</html>

@@ -13,3 +13,7 @@ __pycache__/
 
 # Uploaded media
 media/
+
+# Document formats
+.pdf
+.docx

@@ -91,6 +91,11 @@
 
     </div>
 
+    <!-- EXPORT BUTTON -->
+    <div class="export-box">
+        <a href="{% url 'generate_excel' audit.id %}" class="export-btn" target="_blank" rel="noopener">Export Excel</a>
+    </div>
+
 </div>
 
 
@@ -158,6 +163,17 @@
 
             </div>
 
+            <!-- REMARKS -->
+            <div class="remarks-section">
+
+               <textarea
+                    name="remarks_{{ response.id }}"
+                    class="remarks-box"
+                    rows="2"
+                ></textarea>
+
+            </div>
+
 
             <!-- PHOTO UPLOAD -->
             <div class="photo-section">
@@ -165,7 +181,7 @@
                 <input type="file"
                        accept="image/*"
                        capture="environment"
-                       onchange="uploadPhoto(this, {{ audit.id }}, {{ response.id }})">
+                       onchange="uploadPhoto(this, '{{ audit.id }}', '{{ response.id }}')">
 
                 <div class="photo-grid" id="photos_{{ response.id }}">
 
@@ -179,7 +195,7 @@
 
                             <button type="button"
                                     class="delete-btn"
-                                    onclick="deletePhoto({{ photo.id }})">
+                                    onclick="deletePhoto('{{ photo.id }}')">
                                 ×
                             </button>
 
